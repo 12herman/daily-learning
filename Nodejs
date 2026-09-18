@@ -1,0 +1,107 @@
+Node JS
+
+1. What is nodejs architeture?
+nodejs uses a single threaded, event driven, non-blocking architeture, It uses the event-loop to handle the multiple requests effeciently
+
+2. What is Event Loop?
+The event loop handles asynchronus operation in nodejs. It handles multiple requests without blocking the main thread
+
+3. What is Express.js?
+Express js is a web framwork for nodejs, we can use it to build APIs and handle HTTP requests and responses.
+
+4. What is Middleware?
+Middleware is a function that runs between the request and response. we can use it for task like logging, athentication and error handling.
+
+function authMiddleware(req, res, next) {
+  const token = req.headers.authorization;
+  if (!token) {
+    return res.status(401).send("Unauthorized");
+  }
+  next();
+}
+
+app.get("/profile", authMiddleware, (req, res) => {
+  res.send("Profile data");
+});
+
+5. What is Routing?
+Routing is used to define different URLs and handle HTTP request for those URLs.
+app.get("/users", (req, res) => {
+  res.send("Get all users");
+});
+app.post("/users", (req, res) => {
+  res.send("Create a new user");
+});
+app.get("/users/:id", (req, res) => {
+  res.send("Get a user by ID");
+});
+
+6. What is controller?
+A controller is used to handle the request and response logic of an API.
+For example, in a login API, the controller receives the email and password, checks the user data, and sends the response.
+
+app.post("/login", loginController);
+const loginController = async (req, res) => {
+  const { email, password } = req.body;
+  const user = await User.findOne({ email });
+  if (!user) {
+    return res.status(404).send("User not found");
+  }
+  res.send("Login successful");
+};
+
+7. what is services?
+Service is used to handle the business logic. For example, the controller receives the request and calls the order service. The service checks the product details, calculates the total amount, and then creates the order in the database.
+
+
+8. What is Error Handling?
+Error handling is used to handle errors and prevent the application from crashing. For example, if a user enters the wrong email ID or password, we can handle the error properly and send a response to the UI to show the user an error message.
+
+
+
+9. what is Environment variables?
+Environment variables are used to store configuration values separately from the source code. For example, we store the database URL and API key in environment variables.
+
+
+10. What is HTTP methods?
+HTTP methods are used to perform different operations on the server.
+For example, in an e-commerce application, we can manage products using HTTP methods:
+* GET is used to retrieve products.
+* POST is used to create a product.
+* PUT is used to update a product.
+* DELETE is used to delete a product.
+
+
+11. what is HTTP status codes?
+HTTP status codes are used to show the result of a request.
+For example:
+*  200  – Success
+*  201  – Created
+*  400  – Invalid request
+*  401  – Unauthorized
+*  404  – Not found
+*  500  – Server error
+
+
+12. What is Authentication?
+Authentication is used to verify the user's identity and allow them to access the application.
+For example, when a user logs in with an email and password, we verify the details and allow the user to access the application.
+
+
+13. What is Authorization?
+Authorization is used to check the user's role and allow access based on the role. For example, in an e-commerce website, a user can only view products, but an admin can add or remove products.
+
+
+14. What is JWT?
+JWT (JSON Web Token) is used for authentication. It is used to securely send user information between the client and server.
+For example, after a successful login, the server generates a JWT token and the client sends that token with future API requests.
+
+
+15. what is Validation?
+Validation is used to check the user input. If the input is wrong, we show an error message in the UI.
+For example, if the user enters an email address in the mobile number field, we show an error message.
+
+
+16. What is API security?
+API security is used to protect APIs from unauthorized access and attacks.
+For example, we can use authentication, authorization, JWT tokens, input validation, and HTTPS to secure our APIs.
