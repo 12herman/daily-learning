@@ -1,0 +1,46 @@
+https://chatgpt.com/share/6aad1ab7-344c-83e8-9e1b-b67fc55d267b
+https://chatgpt.com/c/6aab8afc-d880-83ee-a46b-451d60faeeaa
+
+1. What is SELECT?
+`SELECT` is used to retrieve data from a table.
+For example, if I want to get all the user data from the table, I can use `SELECT * FROM users`.
+
+2. What is WHERE?
+`WHERE` is used to filter data based on a condition.
+For example, if I want to get users whose age is 25, I can use `SELECT * FROM users WHERE age = 25`.
+
+3. What is JOIN?
+`JOIN` is used to combine data from two or more tables based on a related column.
+For example, if we have `users` and `orders` tables, we can use `JOIN` to see the users along with their order details.
+
+4. What is GROUP BY?
+`GROUP BY` is used to group rows based on the same values. For example, we have an orders table with a city column. If we want to see how many orders we get from each city, we can use `GROUP BY`.
+
+5. What is HAVING?
+`HAVING` is used to filter grouped data based on a condition. For example, if we want to see the cities that have more than 5 orders, we can use `HAVING`.
+
+6. What is ORDER BY?
+`ORDER BY` is used to sort the data in ascending or descending order.
+If we want to see products from lowest price to highest price.
+
+SELECT * FROM products
+ORDER BY price ASC;
+
+7. what is Subqueries?
+A subquery is a query inside another query. We mostly use it when we need the result of one query inside another query. For example, we can use a subquery to find employees whose salary is greater than the average salary.
+SELECT * FROM users
+WHERE salary > (
+  SELECT AVG(salary) FROM users
+);
+
+
+8. What is Indexes?
+Indexing is used to make queries faster. We mainly use it to find data quickly. For example, if we have thousands of users and frequently search by email, we can create an index on the email column to query the data faster.
+CREATE INDEX idx_email ON users(email);
+
+9. What is Transactions?
+A transaction is a group of database operations treated as a single unit. For example, if we send money to someone and they don't receive it, the transaction is cancelled and the changes are rolled back.
+
+
+10 What is Relationships?
+Relationships define how two or more tables are connected to each other.
